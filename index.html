@@ -147,7 +147,7 @@
         
         .card-header {
             display: flex;
-            justify-content: between;
+            justify-content: space-between;
             align-items: center;
             margin-bottom: 1rem;
         }
@@ -392,11 +392,21 @@
             .stats-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
+            
+            .ai-widget-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
         }
         
         @media (max-width: 480px) {
             .stats-grid {
                 grid-template-columns: 1fr;
+            }
+            
+            .ai-prompt-container {
+                flex-direction: column;
             }
         }
     </style>
