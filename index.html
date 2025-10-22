@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetLife Pro - EOSL Management System</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #94a3b8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: var(--dark);
+            color: white;
+            padding: 1.5rem 1rem;
+            transition: all 0.3s;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 0 0.5rem;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            margin-left: 0.5rem;
+        }
+        
+        .logo-icon {
+            background: var(--primary);
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .nav-links {
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            color: var(--gray);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .nav-links i {
+            margin-right: 0.75rem;
+            font-size: 1.25rem;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .header h2 {
+            font-size: 1.75rem;
+            font-weight: 600;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 1rem;
+            font-weight: bold;
+        }
+        
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .card-header h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+        
+        .card-header .badge {
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .stat-icon.primary { background: #dbeafe; color: var(--primary); }
+        .stat-icon.warning { background: #fef3c7; color: var(--warning); }
+        .stat-icon.danger { background: #fee2e2; color: var(--danger); }
+        .stat-icon.success { background: #d1fae5; color: var(--success); }
+        
+        .stat-info h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-info p {
+            color: var(--secondary);
+            font-size: 0.875rem;
+        }
+        
+        /* AI Assistant Widget */
+        .ai-assistant-widget {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .ai-widget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .ai-widget-header h3 {
+            display: flex;
+            align-items: center;
+            font-size: 1.25rem;
+        }
+        
+        .ai-widget-header h3 i {
+            margin-right: 0.5rem;
+        }
+        
+        .ai-prompt-container {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .ai-prompt-input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.875rem;
+        }
+        
+        .ai-prompt-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+        }
+        
+        .ai-prompt-button {
+            background: white;
+            color: var(--primary);
+            border: none;
+            border-radius: 8px;
+            padding: 0 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .ai-prompt-button:hover {
+            background: #f1f5f9;
+        }
+        
+        .quick-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .quick-question {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .quick-question:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Risk Timeline */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .timeline-item.warning {
+            border-left-color: var(--warning);
+        }
+        
+        .timeline-item.danger {
+            border-left-color: var(--danger);
+        }
+        
+        .timeline-content {
+            flex: 1;
+        }
+        
+        .timeline-content h4 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .timeline-content p {
+            font-size: 0.75rem;
+            color: var(--secondary);
+        }
+        
+        .timeline-badge {
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .timeline-item.warning .timeline-badge {
+            background: var(--warning);
+        }
+        
+        .timeline-item.danger .timeline-badge {
+            background: var(--danger);
+        }
+        
+        /* Chart Placeholder */
+        .chart-placeholder {
+            background: #f8fafc;
+            border-radius: 8px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            border: 2px dashed #e2e8f0;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                display: flex;
+                overflow-x: auto;
+                padding-bottom: 0.5rem;
+            }
+            
+            .nav-links li {
+                margin-bottom: 0;
+                margin-right: 0.5rem;
+            }
+            
+            .nav-links a {
+                white-space: nowrap;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-network-wired"></i>
+                </div>
+                <h1>NetLife Pro</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="inventory.html"><i class="fas fa-server"></i> Network Inventory</a></li>
+                <li><a href="predictions.html"><i class="fas fa-robot"></i> AI Predictions</a></li>
+                <li><a href="business-case.html"><i class="fas fa-chart-bar"></i> Business Case</a></li>
+                <li><a href="vendors.html"><i class="fas fa-handshake"></i> Vendor Intelligence</a></li>
+                <li><a href="sustainability.html"><i class="fas fa-leaf"></i> Sustainability</a></li>
+                <li><a href="supply-chain.html"><i class="fas fa-truck"></i> Supply Chain</a></li>
+                <li><a href="ai-assistant.html"><i class="fas fa-comment-dots"></i> AI Assistant</a></li>
+                <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h2>EOSL Management Dashboard</h2>
+                <div class="user-info">
+                    <span>Welcome, Admin</span>
+                    <div class="user-avatar">A</div>
+                </div>
+            </div>
+            
+            <!-- AI Assistant Widget -->
+            <div class="ai-assistant-widget">
+                <div class="ai-widget-header">
+                    <h3><i class="fas fa-robot"></i> NetLife AI Assistant</h3>
+                    <span>Ask me anything about EOSL management</span>
+                </div>
+                <div class="ai-prompt-container">
+                    <input type="text" class="ai-prompt-input" placeholder="e.g., Show me high-risk devices due for replacement..." id="aiPrompt">
+                    <button class="ai-prompt-button" onclick="handleAIPrompt()">
+                        <i class="fas fa-paper-plane"></i> Ask
+                    </button>
+                </div>
+                <div class="quick-questions">
+                    <div class="quick-question" onclick="askAI('Show high risk EOSL devices')">High Risk Devices</div>
+                    <div class="quick-question" onclick="askAI('Budget impact for next quarter')">Budget Impact</div>
+                    <div class="quick-question" onclick="askAI('Vendor negotiation timeline')">Vendor Timeline</div>
+                    <div class="quick-question" onclick="askAI('Generate EOSL summary report')">Generate Report</div>
+                </div>
+            </div>
+            
+            <!-- Stats Overview -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon primary">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>142</h3>
+                        <p>Total EOSL Devices</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon danger">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>42</h3>
+                        <p>High Risk Devices</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon warning">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>89</h3>
+                        <p>Due in 6 Months</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon success">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>$2.4M</h3>
+                        <p>Budget Impact</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Risk Timeline -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>EOSL Risk Timeline</h3>
+                        <div class="badge">Critical</div>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item danger">
+                            <div class="timeline-content">
+                                <h4>Palo Alto PA-3020 Firewalls</h4>
+                                <p>12 devices reaching EOSL in 2 months</p>
+                            </div>
+                            <div class="timeline-badge">2 months</div>
+                        </div>
+                        <div class="timeline-item warning">
+                            <div class="timeline-content">
+                                <h4>Cisco Catalyst 3850 Switches</h4>
+                                <p>15 devices reaching EOSL in 3 months</p>
+                            </div>
+                            <div class="timeline-badge">3 months</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h4>Juniper MX480 Routers</h4>
+                                <p>8 devices reaching EOSL in 5 months</p>
+                            </div>
+                            <div class="timeline-badge">5 months</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h4>F5 Big-IP 3600 Load Balancers</h4>
+                                <p>7 devices reaching EOSL in 4 months</p>
+                            </div>
+                            <div class="timeline-badge">4 months</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AI Predictions -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>AI Risk Predictions</h3>
+                        <div class="badge" style="background: var(--success);">92% Accuracy</div>
+                    </div>
+                    <div class="chart-placeholder">
+                        <div style="text-align: center;">
+                            <i class="fas fa-robot" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                            <p>AI Predictive Analytics Active</p>
+                            <small>12-month forecasting with 92% accuracy</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Vendor Intelligence -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Vendor Intelligence</h3>
+                        <div class="badge">3 Alerts</div>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item warning">
+                            <div class="timeline-content">
+                                <h4>Palo Alto Negotiations</h4>
+                                <p>Begin vendor negotiations immediately</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h4>Cisco Alternatives</h4>
+                                <p>3 alternative vendors identified</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h4>Juniper Timeline</h4>
+                                <p>Begin negotiations in 30 days</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sustainability Impact -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Sustainability Impact</h3>
+                        <div class="badge" style="background: var(--success);">42T CO2e</div>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h4>Carbon Reduction</h4>
+                                <p>42 metric tons CO2e annually</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h4>E-waste Reduction</h4>
+                                <p>3.2 tons through proper recycling</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h4>Energy Efficiency</h4>
+                                <p>28% improvement with new equipment</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // AI Assistant functionality
+        function handleAIPrompt() {
+            const prompt = document.getElementById('aiPrompt').value.trim();
+            if (prompt) {
+                askAI(prompt);
+                document.getElementById('aiPrompt').value = '';
+            }
+        }
+        
+        function askAI(question) {
+            // For now, redirect to the full AI Assistant page
+            // In a full implementation, this would show an inline response
+            window.location.href = `ai-assistant.html?q=${encodeURIComponent(question)}`;
+        }
+        
+        // Allow Enter key in AI prompt
+        document.getElementById('aiPrompt').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                handleAIPrompt();
+            }
+        });
+        
+        // Sample data initialization
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('NetLife Pro EOSL Management System loaded');
+            console.log('AI Assistant integration active');
+        });
+    </script>
+</body>
+</html>
